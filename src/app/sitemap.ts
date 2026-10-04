@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { caseStudies } from "@/data/caseStudiesData";
+import { projects } from "@/data/resumeData";
 import { articles } from "@/data/articlesData";
 import { longFormCaseStudies } from "@/data/longFormCaseStudiesData";
 
@@ -69,19 +70,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = caseStudies.map((cs) => ({
-    url: `${baseUrl}/projects/${cs.slug}`,
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${baseUrl}/projects/${caseStudies.find((cs) => cs.id === project.id)?.slug || project.id}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.9,
   }));
 
-  const caseStudyRoutes: MetadataRoute.Sitemap = longFormCaseStudies.map((cs) => ({
-    url: `${baseUrl}/case-studies/${cs.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  }));
+  const caseStudyRoutes: MetadataRoute.Sitemap = longFormCaseStudies.map(
+    (cs) => ({
+      url: `${baseUrl}/case-studies/${cs.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    }),
+  );
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${baseUrl}/articles/${article.slug}`,
@@ -90,5 +93,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...caseStudyRoutes, ...articleRoutes];
+  return [
+    ...staticRoutes,
+    ...projectRoutes,
+    ...caseStudyRoutes,
+    ...articleRoutes,
+  ];
 }

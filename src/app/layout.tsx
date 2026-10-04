@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ScrollMotion from "@/components/ScrollMotion";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,76 +10,58 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
   display: "swap",
 });
-
-const jetbrainsMono = JetBrains_Mono({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
 });
-
+const title = "Raj Puthawala | Freelance Web & Full-Stack Developer";
+const description =
+  "Freelance websites, e-commerce experiences, and full-stack web applications built by Raj Puthawala. Based in Surat, India, available for remote projects and developer roles.";
 export const metadata: Metadata = {
-  title: "Raj Puthawala | Full-Stack MERN + Next.js Developer",
-  description:
-    "Raj Puthawala is a Full-Stack MERN + Next.js Developer specializing in React, Next.js, Node.js, Express and production-ready web applications for startups and businesses.",
-  keywords: [
-    "Raj Puthawala",
-    "Full-Stack MERN Developer",
-    "Next.js Developer",
-    "React Developer",
-    "Frontend Specialist",
-    "Node.js Developer",
-    "TypeScript Developer",
-    "MERN Stack Developer",
-    "Full-Stack Web Developer",
-    "SaaS Developer",
-    "E-Commerce Developer",
-  ],
+  title,
+  description,
+  metadataBase: new URL("https://rajputhawala.vercel.app"),
   authors: [{ name: "Raj Puthawala" }],
   creator: "Raj Puthawala",
-  verification: {
-    google: "I18Hmg_JsrJ-t_CLfzJBUNblYwSNCs6y8F19Kt-ekJ4",
-  },
-  metadataBase: new URL("https://rajputhawala.vercel.app"),
-  alternates: {
-    canonical: "https://rajputhawala.vercel.app",
-  },
+  verification: { google: "I18Hmg_JsrJ-t_CLfzJBUNblYwSNCs6y8F19Kt-ekJ4" },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Raj Puthawala | Full-Stack MERN + Next.js Developer",
-    description:
-      "Full-Stack MERN + Next.js Developer specializing in React, Next.js, Node.js and production-ready web applications.",
-    url: "https://rajputhawala.vercel.app",
-    siteName: "Raj Puthawala Portfolio",
+    title,
+    description,
+    url: "/",
+    siteName: "Raj Puthawala",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Raj Puthawala — Freelance full-stack developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Raj Puthawala | Full-Stack MERN + Next.js Developer",
-    description:
-      "Full-Stack MERN + Next.js Developer specializing in React, Next.js, Node.js and production-ready web applications.",
+    title,
+    description,
+    images: ["/opengraph-image"],
   },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  // Schema.org Person & WebSite JSON-LD
-  const personJsonLd = {
+}: Readonly<{ children: React.ReactNode }>) {
+  const person = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Raj Puthawala",
-    jobTitle:
-      "Full-Stack MERN + Next.js Developer | Frontend Specialist",
-    description:
-      "Raj Puthawala is a Full-Stack MERN + Next.js Developer specializing in React, Next.js, Node.js, Express and production-ready web applications.",
+    jobTitle: "Freelance Full-Stack Developer",
     url: "https://rajputhawala.vercel.app",
     sameAs: [
       "https://github.com/rajm1711",
@@ -86,55 +70,27 @@ export default function RootLayout({
     knowsAbout: [
       "React",
       "Next.js",
-      "JavaScript",
       "TypeScript",
       "Node.js",
-      "Express.js",
-      "MongoDB",
-      "PostgreSQL",
-      "Supabase",
-      "REST APIs",
-      "Redux Toolkit",
-      "Zustand",
-      "Tailwind CSS",
-      "JWT Authentication",
-      "Frontend Development",
-      "Full-Stack Development",
-      "E-Commerce Development",
-      "SaaS Development",
-      "Web Application Development",
+      "Web Development",
     ],
   };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Raj Puthawala Portfolio",
-    url: "https://rajputhawala.vercel.app",
-    author: {
-      "@type": "Person",
-      name: "Raj Puthawala",
-    },
-  };
-
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
-      </head>
+    <html lang="en">
       <body
-        className={`${inter.variable} ${outfit.variable} ${jetbrainsMono.variable} bg-background text-foreground antialiased selection:bg-blue-500 selection:text-white transition-colors duration-300`}
+        className={inter.variable + " " + outfit.variable + " " + mono.variable}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          {children}
-        </ThemeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main-content">{children}</main>
+        <ScrollMotion />
+        <Footer />
       </body>
     </html>
   );

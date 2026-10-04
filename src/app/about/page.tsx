@@ -1,216 +1,176 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import SpotlightBackground from "@/components/SpotlightBackground";
-import { personalDetails, experiences } from "@/data/resumeData";
+import { ArrowUpRight } from "lucide-react";
 import {
-  User,
-  CheckCircle2,
-  Code2,
-  Cpu,
-  Globe,
-  Briefcase,
-  Layers,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
-
+  experiences,
+  education,
+  certifications,
+  skillCategories,
+  personalDetails,
+} from "@/data/resumeData";
+import { ContactCTA } from "@/components/PortfolioUI";
+import PrintResume from "@/components/PrintResume";
 export const metadata: Metadata = {
-  title: "About Raj Puthawala | Full-Stack MERN + Next.js Developer",
+  title: "About & Experience | Raj Puthawala",
   description:
-    "Learn about Raj Puthawala, a Full-Stack MERN + Next.js Developer specializing in React, Next.js 15, Node.js, Express, and building production web applications.",
-  keywords: [
-    "Raj Puthawala About",
-    "Full-Stack Developer",
-    "MERN Developer",
-    "Next.js Developer",
-    "Frontend Specialist",
-  ],
-  alternates: {
-    canonical: "https://rajputhawala.vercel.app/about",
-  },
+    "Meet Raj Puthawala, a freelance full-stack developer in Surat. Explore professional experience, technical skills, education, and hiring information.",
+  alternates: { canonical: "/about" },
 };
-
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground relative overflow-hidden transition-colors duration-300">
-      <SpotlightBackground />
-      <Navbar />
-
-      <div className="pt-28 pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 text-[11px] font-mono mb-4 shadow-sm font-medium">
-            <User size={13} />
-            <span>DEVELOPER OVERVIEW</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-bold font-heading text-foreground tracking-tight">
-            About <span className="gradient-text">Raj Puthawala</span>
-          </h1>
-
-          <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm mt-3 font-normal leading-relaxed">
-            Full-Stack MERN + Next.js Developer with strong frontend specialization, engineering modern, production-ready web applications for startups, businesses, and international clients.
+    <>
+      <div className="container page-content">
+        <div className="resume-print-heading">
+          <h1>Raj Puthawala</h1>
+          <p>Full-Stack Developer · React, Next.js & Node.js</p>
+          <p>
+            {personalDetails.email} · {personalDetails.phone} · Surat, India
           </p>
+          <p>{personalDetails.github} · rajputhawala.vercel.app</p>
         </div>
-
-        {/* Narrative & Philosophy Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <div className="glass-panel p-7 rounded-3xl border border-border space-y-4 shadow-xl gradient-border">
-            <h2 className="text-lg font-bold font-heading text-foreground flex items-center gap-2">
-              <Code2 className="text-cyan-400" size={18} />
-              Who I Am & Specialization
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
-              I am a Full-Stack MERN + Next.js Developer based in Surat, India. I specialize in building modern, production-ready web applications using React, Next.js (App Router), TypeScript, Node.js, Express, and database solutions (MongoDB, PostgreSQL, Supabase).
+        <div className="about-lead">
+          <div className="page-heading">
+            <h1>
+              A developer who cares
+              <br />
+              <em>how it all comes together.</em>
+            </h1>
+            <p>
+              I’m Raj Puthawala, a full-stack developer based in Surat, India. I
+              build with React, Next.js, and Node.js, with a particular interest
+              in interfaces that make complex things feel straightforward.
             </p>
-            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
-              My core strength lies in combining robust full-stack software architecture with high-craft frontend engineering, ensuring fast initial page loads, clean component state, responsive design, and accessible interfaces.
+            <p>
+              I’m focused on freelance projects and open to the right developer
+              role. Whether we’re working on your website or joining forces on a
+              product team, I like to be close to the problem and hands-on with
+              the solution.
             </p>
+            <div className="detail-actions">
+              <Link className="button" href="/contact">
+                Let’s work together{" "}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <PrintResume />
+            </div>
           </div>
-
-          <div className="glass-panel p-7 rounded-3xl border border-border space-y-4 shadow-xl gradient-border">
-            <h2 className="text-lg font-bold font-heading text-foreground flex items-center gap-2">
-              <Cpu className="text-purple-400" size={18} />
-              My Development Approach
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
-              I prioritize clean code, performance, maintainability, and user experience over unnecessary complexity. When building applications, I focus on:
-            </p>
-            <ul className="space-y-2 text-xs text-gray-600 dark:text-gray-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span>Type safety and clean component boundaries using TypeScript.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span>Server-Side Rendering (SSR) and image optimization in Next.js.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span>Secure API authentication (JWT, refresh tokens, role-based access).</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span>Containerized backend deployments using Docker on Render and Vercel.</span>
-              </li>
-            </ul>
+          <div className="about-monogram" aria-hidden="true">
+            r<span>p.</span>
+            <small>
+              Based in Surat.
+              <br />
+              Building for the web.
+            </small>
           </div>
         </div>
-
-        {/* What I Build */}
-        <div className="mb-16">
-          <h2 className="text-2xl font-bold font-heading text-foreground mb-6 text-center">
-            What I Build
+        <section id="experience" className="experience-layout">
+          <h2>
+            Professional
+            <br />
+            <em>experience.</em>
           </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                title: "SaaS Applications",
-                desc: "Multi-tenant dashboards, role permissions, payment workflows, and real-time features.",
-              },
-              {
-                title: "E-Commerce Stores",
-                desc: "Fast, responsive Next.js storefronts with cart management and product catalog filters.",
-              },
-              {
-                title: "Real-Time Systems",
-                desc: "Low-latency STOMP WebSocket messaging platforms and live market feeds.",
-              },
-              {
-                title: "Business Dashboards",
-                desc: "Complex data tables (AG Grid), interactive ApexCharts analytics, and task calendars.",
-              },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="glass-panel p-5 rounded-2xl border border-border space-y-2 text-left"
-              >
-                <h3 className="text-sm font-bold font-heading text-foreground">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Experience Overview */}
-        <div className="mb-16">
-          <h2 className="text-2xl font-bold font-heading text-foreground mb-6 flex items-center justify-center gap-2">
-            <Briefcase size={20} className="text-cyan-400" />
-            Professional Experience
-          </h2>
-
-          <div className="space-y-6">
-            {experiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className="glass-panel p-6 rounded-3xl border border-border space-y-3 gradient-border"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
-                  <div>
-                    <h3 className="text-base font-bold font-heading text-foreground">
-                      {exp.role} — <span className="text-cyan-400">{exp.company}</span>
-                    </h3>
-                    <p className="text-xs text-gray-500 font-mono">{exp.location}</p>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono w-fit">
-                    {exp.period}
-                  </span>
+          <div>
+            {experiences.map((item) => (
+              <article className="experience-item" key={item.company}>
+                <h3>{item.role}</h3>
+                <div className="detail-meta">
+                  <span>{item.company}</span>
+                  <span>{item.period}</span>
                 </div>
-
-                <p className="text-xs text-gray-600 dark:text-gray-300 font-normal leading-relaxed">
-                  {exp.summary}
+                <p>
+                  Working on web applications with React, Next.js, and
+                  TypeScript, including collaboration platforms and business
+                  dashboards.
                 </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  {exp.highlights.slice(0, 6).map((hl, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300">
-                      <span className="text-cyan-400 font-mono">›</span>
-                      <span>{hl}</span>
-                    </div>
+                <ul>
+                  {item.highlights.slice(0, 8).map((h) => (
+                    <li key={h}>{h}</li>
                   ))}
-                </div>
+                </ul>
+                <p>
+                  Selected team projects:{" "}
+                  <Link className="text-link" href="/projects/assemble-teams">
+                    Assemble Teams <ArrowUpRight size={15} />
+                  </Link>{" "}
+                  and{" "}
+                  <Link className="text-link" href="/projects/inbuildify">
+                    Inbuildify <ArrowUpRight size={15} />
+                  </Link>
+                  .
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="experience-layout">
+          <h2>
+            The tools
+            <br />
+            <em>behind the work.</em>
+          </h2>
+          <div className="skill-list">
+            {skillCategories.map((group) => (
+              <div key={group.title}>
+                <h3>{group.title}</h3>
+                <p>{group.skills.map((skill) => skill.name).join(" · ")}</p>
               </div>
             ))}
           </div>
-        </div>
-
-        {/* International Collaboration & Call to Action */}
-        <div className="glass-panel p-8 rounded-3xl border border-border text-center space-y-4 gradient-border">
-          <h2 className="text-2xl font-bold font-heading text-foreground">
-            Available for International Remote Contracts
+        </section>
+        <section className="experience-layout">
+          <h2>
+            Education
+            <br />
+            <em>& learning.</em>
           </h2>
-          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 max-w-xl mx-auto font-normal leading-relaxed">
-            I am available for remote contracts, full-stack development, and Next.js frontend consulting with startups, agencies, and businesses across the US, Europe, and globally.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/#contact"
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-medium text-xs uppercase tracking-wider shadow-md hover:opacity-95 transition-all flex items-center gap-2"
-            >
-              Start a Project
-              <ArrowRight size={14} />
-            </Link>
-
-            <Link
-              href="/#projects"
-              className="px-6 py-3 rounded-xl glass-panel text-foreground font-medium text-xs uppercase tracking-wider border border-border shadow-sm hover:border-cyan-500/40 transition-all"
-            >
-              View Featured Work
-            </Link>
+          <div>
+            {[...certifications, ...education].map((item) => (
+              <article className="education-entry" key={item.institution}>
+                <h3>{item.degree}</h3>
+                <p>
+                  {item.institution}
+                  <br />
+                  {item.period}
+                  {item.details && (
+                    <>
+                      <br />
+                      {item.details}
+                    </>
+                  )}
+                </p>
+              </article>
+            ))}
           </div>
-        </div>
-
+        </section>
+        <section className="experience-layout hiring-section">
+          <h2>For hiring teams.</h2>
+          <div>
+            <p>
+              I’m open to discussing frontend and full-stack developer
+              opportunities. My project pages explain the work, and the details
+              above cover my experience and technical background.
+            </p>
+            <div className="detail-actions">
+              <Link className="button" href="/contact">
+                Discuss a role <ArrowUpRight size={17} />
+              </Link>
+              <PrintResume />
+              <a
+                className="text-link"
+                href={personalDetails.linkedin}
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <ArrowUpRight size={17} />
+              </a>
+            </div>
+            <a className="text-link" href={`mailto:${personalDetails.email}`}>
+              {personalDetails.email}
+            </a>
+          </div>
+        </section>
       </div>
-
-      <Footer />
-    </main>
+      <ContactCTA />
+    </>
   );
 }
