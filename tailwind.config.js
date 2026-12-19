@@ -11,42 +11,57 @@ module.exports = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        card: "var(--card)",
-        border: "var(--border)",
-        cyber: {
-          cyan: "#06b6d4",
-          violet: "#8b5cf6",
-          pink: "#ec4899",
-          blue: "#3b82f6",
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--foreground)",
         },
+        primary: {
+          DEFAULT: "var(--accent)",
+          foreground: "#ffffff",
+        },
+        secondary: {
+          DEFAULT: "var(--sage)",
+          foreground: "var(--foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--muted)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "#ffffff",
+        },
+        forest: "var(--forest)",
+        sage: "var(--sage)",
+        border: "var(--border)",
+        input: "var(--border)",
+        ring: "var(--accent)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "sans-serif"],
         heading: ["var(--font-outfit)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
-      animation: {
-        "glow-pulse": "glowPulse 4s infinite ease-in-out",
-        "float": "float 6s infinite ease-in-out",
-        "gradient-shift": "gradientShift 8s ease infinite",
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        glowPulse: {
-          "0%, 100%": { opacity: 0.4, transform: "scale(1)" },
-          "50%": { opacity: 0.8, transform: "scale(1.05)" },
+        "accordion-down": {
+          from: { height: "0", opacity: "0" },
+          to: { height: "var(--radix-accordion-content-height)", opacity: "1" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)", opacity: "1" },
+          to: { height: "0", opacity: "0" },
         },
-        gradientShift: {
-          "0%, 100%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+        "accordion-up": "accordion-up 0.22s cubic-bezier(0.4, 0, 0.2, 1)",
       },
     },
   },
   plugins: [],
 };
-
-

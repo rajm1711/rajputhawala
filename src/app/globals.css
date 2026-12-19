@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -7,10 +7,13 @@
   --foreground: #242820;
   --muted: #66695f;
   --accent: #b94627;
+  --accent-text: #a33a1d;
   --accent-hover: #96371d;
   --card: #eeeee7;
   --border: #d9dbd1;
   --sage: #e8ece2;
+  --forest: #273b33;
+  --radius: 0.75rem;
 }
 * {
   box-sizing: border-box;
