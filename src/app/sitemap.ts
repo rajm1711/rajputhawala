@@ -4,93 +4,94 @@ import { projects } from "@/data/resumeData";
 import { articles } from "@/data/articlesData";
 import { longFormCaseStudies } from "@/data/longFormCaseStudiesData";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://rajputhawala.vercel.app";
+const SITE_URL = "https://rajputhawala.vercel.app";
+const STATIC_LAST_MOD = new Date("2026-12-19");
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/about`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/projects`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/services/nextjs-development`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services/nextjs-development`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/services/mern-development`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services/mern-development`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/services/ecommerce-development`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/services/ecommerce-development`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
     },
     {
-      url: `${baseUrl}/case-studies`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/case-studies`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/articles`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/articles`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/contact`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
       priority: 0.9,
     },
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${baseUrl}/projects/${caseStudies.find((cs) => cs.id === project.id)?.slug || project.id}`,
-    lastModified: new Date(),
+    url: `${SITE_URL}/projects/${caseStudies.find((cs) => cs.id === project.id)?.slug || project.id}`,
+    lastModified: STATIC_LAST_MOD,
     changeFrequency: "monthly",
-    priority: 0.9,
+    priority: 0.85,
   }));
 
   const caseStudyRoutes: MetadataRoute.Sitemap = longFormCaseStudies.map(
     (cs) => ({
-      url: `${baseUrl}/case-studies/${cs.slug}`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/case-studies/${cs.slug}`,
+      lastModified: STATIC_LAST_MOD,
       changeFrequency: "monthly",
-      priority: 0.9,
+      priority: 0.85,
     }),
   );
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/articles/${article.slug}`,
-    lastModified: new Date(),
+    url: `${SITE_URL}/articles/${article.slug}`,
+    lastModified: STATIC_LAST_MOD,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   return [

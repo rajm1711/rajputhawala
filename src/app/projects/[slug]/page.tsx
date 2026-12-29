@@ -42,13 +42,44 @@ export function generateStaticParams() {
   }));
 }
 
+const SITE_URL = "https://rajputhawala.vercel.app";
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { project } = findProject(slug);
+  const title = project ? project.title : "Project not found";
+  const description = project
+    ? projectPresentation[project.id]?.summary || project.description
+    : undefined;
+  const image = project ? projectPresentation[project.id]?.image : undefined;
+  const ogImages = image
+    ? [
+        {
+          url: `/images/projects/${image}`,
+          width: 1440,
+          height: 1000,
+          alt: `${title} preview`,
+        },
+      ]
+    : [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }];
+
   return {
-    title: project ? project.title : "Project not found",
-    description: project ? projectPresentation[project.id]?.summary : undefined,
+    title,
+    description,
     alternates: { canonical: "/projects/" + slug },
+    openGraph: {
+      title: `${title} | Raj Puthawala`,
+      description,
+      url: `/projects/${slug}`,
+      type: "article",
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Raj Puthawala`,
+      description,
+      images: ogImages.map((img) => img.url),
+    },
   };
 }
 
@@ -90,8 +121,50 @@ export default async function ProjectPage({ params }: Props) {
       ]
     : [];
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${SITE_URL}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: `${SITE_URL}/projects/${slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        headline: cs?.fullTitle || `${project.title} — ${project.tagline}`,
+        description: cs?.overview || presentation?.summary || project.description,
+        url: `${SITE_URL}/projects/${slug}`,
+        author: { "@id": `${SITE_URL}/#person` },
+        creator: { "@id": `${SITE_URL}/#person` },
+        keywords: project.technologies.join(", "),
+        ...(presentation?.image
+          ? { image: `${SITE_URL}/images/projects/${presentation.image}` }
+          : {}),
+        ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <article className="container py-10 md:py-16">
         {/* Breadcrumb */}
         <nav

@@ -1,0 +1,46 @@
+# Raj Puthawala — Freelance Web & Full-Stack Developer
+
+> Independent freelance web & full-stack developer based in Surat, Gujarat, India, working remotely with clients worldwide. Specializing in React, Next.js, TypeScript, Node.js, custom e-commerce storefronts, and full-stack web applications.
+
+- Website: https://rajputhawala.vercel.app
+- Email: rmputhawala@gmail.com
+- Phone: +91 9376110969
+- Location: Surat, Gujarat, India (IST, working remotely worldwide)
+- GitHub: https://github.com/rajm1711
+- LinkedIn: https://www.linkedin.com/in/raj-puthawala-6b4620147/
+- Availability: Open for freelance projects, agency partnerships, and select full-time developer roles.
+
+## Freelance Services
+
+- [Websites & Landing Pages](https://rajputhawala.vercel.app/services/nextjs-development): Responsive business websites, portfolio websites, conversion-focused landing pages, and Figma-to-Next.js implementation.
+- [Website Redesign & Modernisation](https://rajputhawala.vercel.app/services/nextjs-development): UI/UX upgrades, mobile responsiveness improvements, Core Web Vitals optimization, and frontend modernisation.
+- [E-commerce Development](https://rajputhawala.vercel.app/services/ecommerce-development): Custom storefronts, product/collection pages, variant selectors, cart drawers, and Stripe/API integrations.
+- [Custom Web Applications & Dashboards](https://rajputhawala.vercel.app/services/mern-development): Full-stack SaaS interfaces, business dashboards, CRM tools, authentication/RBAC, REST & WebSocket APIs, and clean code handover.
+
+## Selected Projects
+
+- [Swan & Co (Independent)](https://rajputhawala.vercel.app/projects/swan-ecommerce): Modern e-commerce storefront with dynamic catalog browsing, responsive product galleries, and shopping cart state management. Live: https://swan-ecom-one.vercel.app
+- [Forma Studio (Independent)](https://rajputhawala.vercel.app/projects/forma-studio): Creative agency showcase built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Live: https://forma-studio-alpha.vercel.app
+- [EdgeIQ (Personal Project, In Progress)](https://rajputhawala.vercel.app/projects/edge-iq): Real-time market intelligence dashboard integrating WebSocket quote feeds (Finnhub & Yahoo Finance), Hugging Face NLP news sentiment, and a trading journal. Live: https://edge-rose.vercel.app
+- [Assemble Teams (Team Work at Codelamda Technology)](https://rajputhawala.vercel.app/projects/assemble-teams): Enterprise community collaboration platform with Google OAuth, TipTap editor, Leaflet maps, Stripe memberships, and real-time STOMP WebSocket messaging.
+- [Inbuildify (Team Work at Codelamda Technology)](https://rajputhawala.vercel.app/projects/inbuildify): Real estate & construction CRM using AG Grid Enterprise, Redux Toolkit/Persist, ApexCharts, and FullCalendar.
+- [Foreclosed On And Mad (Independent)](https://rajputhawala.vercel.app/projects/foreclosed): PHP service website explaining foreclosure surplus funds recovery with direct inquiry flows. Live: https://foreclosed.vercel.app/
+- [Sovereign Lending (Independent)](https://rajputhawala.vercel.app/projects/sovereignlending): Financial website with mortgage and repayment calculators. Live: https://soverignlending.vercel.app/
+- [E-Commerce API Service (Independent)](https://rajputhawala.vercel.app/projects/ecombackend): Containerized Docker Node.js/Express/MongoDB REST API with JWT authentication deployed on Render.
+
+## Key Pages
+
+- [Home](https://rajputhawala.vercel.app/)
+- [Work Archive](https://rajputhawala.vercel.app/projects)
+- [Services](https://rajputhawala.vercel.app/services)
+- [Case Studies](https://rajputhawala.vercel.app/case-studies)
+- [Technical Notes / Articles](https://rajputhawala.vercel.app/articles)
+- [About & Experience](https://rajputhawala.vercel.app/about)
+- [Contact](https://rajputhawala.vercel.app/contact)
+
+## Core Technologies
+
+- Frontend: React 19, Next.js 14/15 (App Router), TypeScript, JavaScript (ES6+), Tailwind CSS, shadcn/ui, Radix UI, Ant Design, Redux Toolkit, Zustand, React Hook Form, Framer Motion.
+- Backend & APIs: Node.js, Express.js, RESTful APIs, WebSockets (STOMP), JWT Auth, Google OAuth 2.0, RBAC.
+- Data & Cloud: MongoDB, PostgreSQL, Supabase, Docker, Vercel, Render.
+- Integrations: Stripe, AG Grid Enterprise, ApexCharts, TipTap, Leaflet, Hugging Face NLP.
