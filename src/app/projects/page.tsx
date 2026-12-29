@@ -6,19 +6,80 @@ import { Card } from "@/components/ui/card";
 import { FadeIn } from "@/components/ui/motion";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { projects } from "@/data/resumeData";
+import { caseStudies } from "@/data/caseStudiesData";
+
+const SITE_URL = "https://rajputhawala.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Selected Work | Raj Puthawala",
+  title: "Selected Work",
   description:
     "Explore independent websites, full-stack experiments, and professional team projects by Raj Puthawala.",
   alternates: { canonical: "/projects" },
+  openGraph: {
+    title: "Selected Work | Raj Puthawala",
+    description:
+      "Explore independent websites, full-stack experiments, and professional team projects by Raj Puthawala.",
+    url: "/projects",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Selected Work — Raj Puthawala" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Selected Work | Raj Puthawala",
+    description:
+      "Explore independent websites, full-stack experiments, and professional team projects by Raj Puthawala.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const liveShipped = projects.filter((p) => p.liveUrl).slice(0, 4);
 
 export default function ProjectsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${SITE_URL}/projects`,
+          },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        name: "Selected Work — Raj Puthawala",
+        description:
+          "Explore independent websites, full-stack experiments, and professional team projects by Raj Puthawala.",
+        url: `${SITE_URL}/projects`,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: projects.map((project, index) => {
+            const slug =
+              caseStudies.find((cs) => cs.id === project.id)?.slug ||
+              project.id;
+            return {
+              "@type": "ListItem",
+              position: index + 1,
+              name: project.title,
+              url: `${SITE_URL}/projects/${slug}`,
+            };
+          }),
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container py-14 md:py-20">
         <div className="mb-14 grid items-end gap-10 lg:grid-cols-12">
           <FadeIn className="lg:col-span-7">
