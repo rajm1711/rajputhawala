@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} | Raj Puthawala`,
       description,
       url: `/articles/${slug}`,
+      siteName: "Raj Puthawala",
+      locale: "en_US",
       type: "article",
       publishedTime: item?.publishDate,
       authors: item ? [item.author] : undefined,

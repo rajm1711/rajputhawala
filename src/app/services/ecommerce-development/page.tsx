@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     title: `${title} | Raj Puthawala`,
     description,
     url: "/services/ecommerce-development",
+    siteName: "Raj Puthawala",
+    locale: "en_US",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },

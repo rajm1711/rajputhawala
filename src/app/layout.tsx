@@ -24,7 +24,7 @@ const mono = JetBrains_Mono({
 const SITE_URL = "https://rajputhawala.vercel.app";
 const defaultTitle = "Raj Puthawala | Freelance Web & Full-Stack Developer";
 const description =
-  "Freelance websites, e-commerce storefronts, and full-stack web applications built by Raj Puthawala. Based in Surat, India, available remotely worldwide for freelance projects and developer roles.";
+  "Freelance Next.js & full-stack developer in Surat, India. Building fast websites, custom e-commerce storefronts, and web apps for clients worldwide.";
 
 export const metadata: Metadata = {
   title: {

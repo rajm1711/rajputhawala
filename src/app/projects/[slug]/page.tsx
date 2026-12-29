@@ -51,17 +51,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = project
     ? projectPresentation[project.id]?.summary || project.description
     : undefined;
-  const image = project ? projectPresentation[project.id]?.image : undefined;
-  const ogImages = image
-    ? [
-        {
-          url: `/images/projects/${image}`,
-          width: 1440,
-          height: 1000,
-          alt: `${title} preview`,
-        },
-      ]
-    : [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }];
+  const ogImages = [
+    {
+      url: "/opengraph-image",
+      width: 1200,
+      height: 630,
+      alt: `${title} — Raj Puthawala`,
+    },
+  ];
 
   return {
     title,
@@ -71,6 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} | Raj Puthawala`,
       description,
       url: `/projects/${slug}`,
+      siteName: "Raj Puthawala",
+      locale: "en_US",
       type: "article",
       images: ogImages,
     },
@@ -78,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${title} | Raj Puthawala`,
       description,
-      images: ogImages.map((img) => img.url),
+      images: ["/opengraph-image"],
     },
   };
 }

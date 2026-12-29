@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     description:
       "Notes on React, Next.js, APIs, and the decisions that go into building for the web.",
     url: "/articles",
+    siteName: "Raj Puthawala",
+    locale: "en_US",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Development Notes — Raj Puthawala" }],
   },
