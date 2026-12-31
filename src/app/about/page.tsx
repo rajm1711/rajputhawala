@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import {
   experiences,
@@ -11,10 +12,34 @@ import {
 import { ContactCTA } from "@/components/PortfolioUI";
 import PrintResume from "@/components/PrintResume";
 export const metadata: Metadata = {
-  title: "About & Experience | Raj Puthawala",
+  title: "About & Experience",
   description:
     "Meet Raj Puthawala, a freelance full-stack developer in Surat. Explore professional experience, technical skills, education, and hiring information.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About & Experience | Raj Puthawala",
+    description:
+      "Meet Raj Puthawala, a freelance full-stack developer in Surat. Explore professional experience, technical skills, education, and hiring information.",
+    url: "/about",
+    siteName: "Raj Puthawala",
+    locale: "en_US",
+    type: "profile",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Raj Puthawala — About & Experience",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About & Experience | Raj Puthawala",
+    description:
+      "Meet Raj Puthawala, a freelance full-stack developer in Surat. Explore professional experience, technical skills, education, and hiring information.",
+    images: ["/opengraph-image"],
+  },
 };
 export default function AboutPage() {
   return (
@@ -54,14 +79,22 @@ export default function AboutPage() {
               <PrintResume />
             </div>
           </div>
-          <div className="about-monogram" aria-hidden="true">
-            r<span>p.</span>
-            <small>
-              Based in Surat.
-              <br />
-              Building for the web.
-            </small>
-          </div>
+          <figure className="overflow-hidden rounded-2xl border border-border bg-background/80 p-3 shadow-sm">
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-sage">
+              <Image
+                src="/images/raj-puthawala.jpg"
+                alt="Raj Puthawala — Freelance Full-Stack Developer"
+                fill
+                priority
+                className="object-cover object-[58%_58%]"
+                sizes="(max-width: 900px) 92vw, 38vw"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-[#5c6057]">
+              <span className="font-medium text-foreground">Raj Puthawala</span>
+              <span className="font-mono text-[11px]">Surat, India</span>
+            </figcaption>
+          </figure>
         </div>
         <section id="experience" className="experience-layout">
           <h2>

@@ -104,6 +104,7 @@ export default function RootLayout({
         name: "Raj Puthawala",
         jobTitle: "Freelance Full-Stack & Next.js Developer",
         url: SITE_URL,
+        image: `${SITE_URL}/images/raj-puthawala.jpg`,
         email: "mailto:rmputhawala@gmail.com",
         telephone: "+91-9376110969",
         address: {
@@ -115,6 +116,7 @@ export default function RootLayout({
         sameAs: [
           "https://github.com/rajm1711",
           "https://www.linkedin.com/in/raj-puthawala-6b4620147/",
+          "https://himalayas.app/@rajputhawala",
         ],
         knowsAbout: [
           "React",

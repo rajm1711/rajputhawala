@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Code2, Shield, Users2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -32,16 +33,23 @@ export default function AboutSection() {
     >
       <div className="container grid items-center gap-12 lg:grid-cols-12">
         <FadeIn className="lg:col-span-5">
-          <div className="about-monogram" aria-hidden="true">
-            r<span>p.</span>
-            <small>
-              Freelance developer.
-              <br />
-              Based in Surat, India.
-              <br />
-              Working worldwide.
-            </small>
-          </div>
+          <figure className="overflow-hidden rounded-2xl border border-border bg-background/80 p-3 shadow-sm">
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-sage">
+              <Image
+                src="/images/raj-puthawala.jpg"
+                alt="Raj Puthawala — Freelance Full-Stack Developer based in Surat, India"
+                fill
+                className="object-cover object-[58%_58%]"
+                sizes="(max-width: 1024px) 92vw, 40vw"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-xs text-[#5c6057]">
+              <span className="font-medium text-foreground">Raj Puthawala</span>
+              <span className="font-mono text-[11px]">
+                Surat, India · Working Worldwide
+              </span>
+            </figcaption>
+          </figure>
         </FadeIn>
 
         <FadeIn delay={0.1} className="lg:col-span-7">

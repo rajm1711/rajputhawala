@@ -3,11 +3,13 @@
 > Independent freelance web & full-stack developer based in Surat, Gujarat, India, working remotely with clients worldwide. Specializing in React, Next.js, TypeScript, Node.js, custom e-commerce storefronts, and full-stack web applications.
 
 - Website: https://rajputhawala.vercel.app
+- Portrait: https://rajputhawala.vercel.app/images/raj-puthawala.jpg
 - Email: rmputhawala@gmail.com
 - Phone: +91 9376110969
 - Location: Surat, Gujarat, India (IST, working remotely worldwide)
 - GitHub: https://github.com/rajm1711
 - LinkedIn: https://www.linkedin.com/in/raj-puthawala-6b4620147/
+- Himalayas: https://himalayas.app/@rajputhawala
 - Availability: Open for freelance projects, agency partnerships, and select full-time developer roles.
 
 ## Freelance Services
